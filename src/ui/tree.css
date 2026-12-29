@@ -1,0 +1,33 @@
+.tree-map {
+  align-self: center;
+  margin-block: 10px;
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+.tree-none {
+  padding: 30px 0;
+  text-align: center;
+}
+.tree-report {
+  text-align: center;
+  background: #171830cf;
+  padding: 14px 12px;
+  border-radius: 12px;
+  font: 510 0.95rem / 1.5 var(--mono);
+}
+.tree-report span {
+  color: var(--light);
+  font-size: 0.86rem;
+}
+.tree-decision {
+  margin-top: 9px;
+}
+@media (max-width: 800px) {
+  .tree-map {
+    margin-block: 1px;
+  }
+  .tree-report {
+    font-size: 0.86rem;
+  }
+}

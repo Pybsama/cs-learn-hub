@@ -1,0 +1,215 @@
+.history-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 12px;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 10px;
+}
+.history-actions span {
+  font-size: 0.9rem;
+  color: var(--slate);
+  font-weight: 560;
+}
+.history-actions button {
+  font-weight: 700;
+  color: var(--iris);
+}
+@media (max-width: 640px) {
+  .history-actions span {
+    order: -1;
+    width: 100%;
+    text-align: center;
+  }
+}
+
+.review-filters {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.78fr);
+  margin-top: 24px;
+  gap: 8px 14px;
+}
+.review-filters select {
+  padding: 10px 12px;
+  font-weight: 560;
+  width: 100%;
+  min-width: 0;
+  min-height: 48px;
+  border-radius: 12px;
+  border: 1px solid #a8b3c8;
+  background: white;
+}
+.review-filters > div {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 7px;
+  color: var(--slate);
+  min-height: 40px;
+}
+.review-filters .bare {
+  color: var(--iris);
+  font-weight: 680;
+}
+.review-filters + .review-list {
+  margin-top: 12px;
+}
+.next-problem {
+  margin-top: 20px;
+  color: var(--text);
+}
+.next-problem b {
+  color: var(--ink);
+}
+.review-card .next-problem + .actions {
+  margin-top: 12px;
+}
+@media (max-width: 620px) {
+  .review-filters {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+}
+.next-problem span {
+  display: block;
+  margin-top: 4px;
+  color: var(--text);
+}
+.choose-review {
+  margin-top: 18px;
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+}
+.choose-review summary {
+  color: var(--iris);
+  font-weight: 680;
+  padding-block: 6px;
+}
+.choose-review ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  gap: 8px;
+  list-style: none;
+  margin: 10px 0 0;
+  padding: 0;
+}
+.choose-review button {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  min-height: 48px;
+  height: 100%;
+  padding: 11px 12px;
+  width: 100%;
+  text-align: left;
+  border-radius: 11px;
+  background: var(--paper);
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+.choose-review button:hover {
+  background: var(--lilac);
+}
+.choose-review button b {
+  margin-right: auto;
+  font-weight: 700;
+}
+.choose-review button span {
+  font-size: 0.91rem;
+  color: var(--slate);
+  font-weight: 600;
+}
+.choose-review button svg {
+  color: var(--iris);
+}
+.history-actions button:disabled {
+  opacity: 1;
+  color: var(--slate);
+  font-weight: 500;
+}
+
+.saved-work {
+  display: inline-flex;
+  align-items: center;
+  min-height: 42px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  color: var(--iris);
+  font-weight: 650;
+}
+.review-card > .saved-work {
+  margin-top: 10px;
+}
+.copy-tools {
+  display: grid;
+  gap: 4px;
+  margin: 0 auto 20px;
+  padding: 10px clamp(14px, 2vw, 24px);
+  border-radius: 18px;
+  background: white;
+  border: 1px solid var(--line);
+  color: var(--text);
+  font-size: 0.95rem;
+}
+.copy-back,
+.copy-tools .bare,
+.copy-tools summary {
+  color: var(--iris);
+  font-weight: 670;
+  min-height: 38px;
+}
+.copy-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.copy-bar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px;
+}
+.copy-choice nav {
+  display: grid;
+  margin-bottom: 8px;
+  gap: 4px;
+  max-height: 18rem;
+  overflow: auto;
+  padding: 6px;
+}
+.copy-choice a {
+  display: block;
+  padding: 10px;
+  min-height: 42px;
+  font-weight: 550;
+  color: var(--ink);
+  border-radius: 10px;
+  background: var(--paper);
+}
+.copy-choice a:hover {
+  color: var(--iris);
+  text-decoration: underline;
+}
+.copy-tools summary {
+  padding-block: 7px;
+}
+.copy-original code {
+  display: block;
+  padding: 12px;
+  margin: 6px 0 10px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font: 0.9rem / 1.6 var(--mono);
+  color: var(--ink);
+  background: var(--paper);
+  border-radius: 10px;
+}
+.copy-tools > * {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}

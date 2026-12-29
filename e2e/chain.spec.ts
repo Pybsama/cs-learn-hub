@@ -1,0 +1,56 @@
+import { test, expect } from '@playwright/test'
+test('reconnecting a tail captures the first unsafe link and lets you undo it', async ({ page }) => {
+  await page.goto('/#/author/lists/insert')
+  const button = (name: string) => page.getByRole('button', { name, exact: true })
+  const link = async (a: string, b: string) => {
+    await page.getByLabel('Link to edit').selectOption(a)
+    await button(`Point to ${b}`).click()
+  }
+  await link('B', 'X')
+  await expect(page.locator('.chain-status')).toContainText('cuts off C')
+  await button('Undo link').click()
+  await link('X', 'C')
+  await link('B', 'X')
+  await expect(page.locator('.chain-route')).toContainText('A → B → X → C')
+  await button('Check insertion').click()
+  await expect(button('Try again')).toBeVisible()
+})
+
+test('closing stops preserves storage, includes untouched cards and restores a partial reroute', async ({
+  page,
+}) => {
+  await page.goto('/#/practice/lists')
+  const button = (name: string) => page.getByRole('button', { name, exact: true })
+  const link = async (a: string, b: string) => {
+    await page.getByLabel('Link to edit').selectOption(a)
+    await button(`Point to ${b}`).click()
+  }
+  const outside = page.locator('.chain-outside')
+  await expect(page.locator('h1')).toHaveText('Two closed stops')
+  await expect(outside).toContainText('Every card is on the route')
+  await link('C', 'D')
+  await button('Check removal').click()
+  await expect(page.locator('.response')).toContainText('cuts off B')
+  await button('Undo link').click()
+  await link('B', 'D')
+  await expect(outside).toContainText('Off the route · E')
+  await page.reload()
+  await expect(outside).toContainText('Off the route · E')
+  await expect(page.getByRole('img', { name: /node E, next D/ })).toBeVisible()
+  await link('C', 'B')
+  await expect(page.locator('.chain-route')).toContainText('C → B → D → end')
+  await expect(outside).toContainText('Off the route · A, E')
+  await expect(page.getByRole('img', { name: /node A, next B/ })).toBeVisible()
+  await button('Check removal').click()
+  await expect(page.locator('.response')).toContainText('Off the route, still in storage')
+  await button('Finish review').click()
+  await page.getByRole('link', { name: 'Try a fresh challenge' }).click()
+  await expect(page.locator('h1')).toHaveText('An unused card')
+  await expect(outside).toHaveCount(0)
+  await page.goto('/#/author/lists/insert')
+  await link('X', 'X')
+  await expect(page.locator('.chain-status')).toContainText('cycle outside the route')
+  await expect(page.locator('.chain-route')).toContainText('A → B → C → end')
+  await button('Undo link').click()
+  await expect(page.locator('.chain-status')).not.toContainText('cycle')
+})

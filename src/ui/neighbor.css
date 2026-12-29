@@ -1,0 +1,77 @@
+.map-figure {
+  display: grid;
+  background: #121c36;
+  border: 1px solid #7988ac;
+  padding: 13px 9px;
+  border-radius: 14px;
+  gap: 11px;
+}
+.map-key,
+.map-vote > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  justify-content: center;
+  font-size: 0.91rem;
+  line-height: 1.45;
+}
+.map-key span {
+  font-weight: 680;
+}
+.map-key span:first-child,
+.map-vote b {
+  color: #85f3de;
+}
+.map-key span:nth-child(2) {
+  color: #ffbfb0;
+}
+.map-key span:last-child {
+  color: #ffda73;
+}
+.map-plot {
+  width: 100%;
+  max-width: 346px;
+  justify-self: center;
+  overflow: visible;
+}
+.map-plot text {
+  font: 600 15px var(--mono);
+  text-anchor: middle;
+  fill: #e9edff;
+}
+.map-dot text,
+.map-query text {
+  fill: #101e36;
+  font-weight: 770;
+  font-size: 17px;
+}
+.map-dot[data-active="false"] circle,
+.map-dot[data-active="false"] rect {
+  fill: #20294a;
+  stroke: white;
+  stroke-width: 2;
+  stroke-dasharray: 4 3;
+}
+.map-dot[data-active="false"] text {
+  fill: white;
+}
+.map-vote {
+  text-align: center;
+}
+.map-vote p {
+  font: 500 0.9rem / 1.6 var(--mono);
+  margin: 0 0 5px;
+}
+@media (max-width: 460px) {
+  .map-key {
+    font-size: 0.81rem;
+  }
+  .map-figure {
+    padding: 10px 5px;
+  }
+}
+.map-dot[data-voter="true"] circle,
+.map-dot[data-voter="true"] rect {
+  stroke: #ffda73;
+  stroke-width: 3;
+}

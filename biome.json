@@ -1,0 +1,8 @@
+{
+  "$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
+  "formatter": { "indentStyle": "space", "lineWidth": 105 },
+  "javascript": { "formatter": { "semicolons": "asNeeded", "quoteStyle": "single" } },
+  "linter": {
+    "rules": { "preset": "recommended" }
+  }
+}

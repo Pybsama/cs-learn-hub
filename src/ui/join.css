@@ -1,0 +1,42 @@
+.related-tables {
+  display: grid;
+  align-items: start;
+  gap: 13px;
+  grid-template-columns: 2fr 3fr;
+  min-width: 0;
+}
+.related-tables .records td,
+.related-tables .records th {
+  padding: 7px 6px;
+  font-size: 0.81rem;
+}
+.link-trail {
+  display: grid;
+  gap: 8px;
+  background: #111931;
+  padding: 15px 18px;
+  border-radius: 13px;
+  color: var(--light);
+  font-size: 0.96rem;
+  line-height: 1.45;
+}
+@media (max-width: 530px), (min-width: 801px) and (max-width: 1100px) {
+  .related-tables {
+    grid-template-columns: 1fr;
+  }
+  .related-tables .records td,
+  .related-tables .records th {
+    padding: 5px 8px;
+  }
+}
+.sql-data summary {
+  width: fit-content;
+  cursor: pointer;
+  font-weight: 670;
+  font-size: 0.93rem;
+  color: var(--light);
+  padding: 9px 2px;
+}
+.sql-data[open] summary {
+  margin-bottom: 8px;
+}

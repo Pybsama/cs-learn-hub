@@ -1,0 +1,39 @@
+{
+  "id": "cs50p",
+  "name": "CS50P",
+  "edition": "CS50P",
+  "source": "https://cs50.harvard.edu/python/",
+  "first": "p-variables",
+  "status": "published",
+  "title": "Introduction to programming with Python",
+  "intro": "Give a ferry its name, read a timetable and build a program of your own. Start here even if you’ve never written code.",
+  "scene": "ferry",
+  "layout": "outline",
+  "tools": [
+    {
+      "id": "workshop",
+      "label": "Python workshop",
+      "href": "#/cs50p/workshop"
+    },
+    {
+      "id": "source",
+      "label": "Official course",
+      "href": "https://cs50.harvard.edu/python/"
+    }
+  ],
+  "completion": {
+    "label": "Open workshop",
+    "href": "#/cs50p/workshop/project"
+  },
+  "labels": {
+    "duration": "10 weeks and a final project",
+    "explore": "Try any Python lesson or follow the weeks in order.",
+    "reviewTitle": "Start with a ferry name",
+    "reviewAction": "Try Python",
+    "completionTitle": "Python workshop",
+    "completionPrompt": "You’ve finished every lesson. What would you change if you made a project for someone else?"
+  },
+  "lessonTools": {
+    "*": "workshop"
+  }
+}

@@ -1,0 +1,18 @@
+import { test, expect } from '@playwright/test'
+test('a row can be inspected and an equivalent threshold survives a reload', async ({ page }) => {
+  await page.goto('/#/learn/sql-filter')
+  const where = page.getByLabel('WHERE · seats')
+  await where.selectOption('>', { timeout: 2500 })
+  await page.getByRole('button', { name: 'Row 1', exact: true }).click()
+  await expect(page.locator('.query-inspect')).toContainText('4 > 4 is false')
+  await page.getByRole('button', { name: 'Check rows' }).click()
+  await expect(page.getByText(/Jet has 4 seats/)).toBeVisible()
+  await page.reload()
+  await expect(where).toHaveValue('>')
+  await page.getByLabel('Compare with').selectOption('3')
+  await expect(page.locator('.query-inspect')).toContainText('4 > 3 is true')
+  await page.getByRole('button', { name: 'Check rows' }).click()
+  await page.reload()
+  await expect(page.getByLabel('Compare with')).toHaveValue('3')
+  await expect(page.getByRole('button', { name: 'Continue' })).toBeVisible()
+})

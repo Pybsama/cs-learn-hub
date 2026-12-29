@@ -1,0 +1,43 @@
+.input-preview {
+  display: grid;
+  gap: 9px;
+}
+.input-preview select,
+.input-preview input {
+  width: min(48%, 190px);
+  min-height: 42px;
+  white-space: pre;
+}
+.input-preview input {
+  font: 500 0.9rem var(--mono);
+  padding: 7px 10px;
+  border-radius: 8px;
+  border: 1px solid #8196c7;
+  color: white;
+  background: #1a294b;
+  min-width: 0;
+}
+.input-preview input::placeholder {
+  color: #bcc9e9;
+}
+.input-run {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  background: #111832;
+  padding: 10px 14px;
+  border-radius: 10px;
+  font-weight: 630;
+  font-size: 0.9rem;
+}
+.input-run code {
+  color: #ffdd85;
+  white-space: pre-wrap;
+}
+.input-target {
+  line-height: 1.5;
+  margin: 12px 0 22px;
+  color: #535e77;
+  font-size: 0.94rem;
+}

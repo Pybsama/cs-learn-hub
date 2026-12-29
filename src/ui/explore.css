@@ -1,0 +1,288 @@
+.explore-intro,
+.creative a,
+.found,
+.invitation {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+.explore-intro {
+  justify-content: space-between;
+  container-type: inline-size;
+  flex-wrap: wrap;
+}
+.creative {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 13px 20px;
+  width: min(100%, 25rem);
+}
+@container (min-width: 66rem) {
+  .creative {
+    grid-template-columns: repeat(4, auto);
+    width: auto;
+    gap: 15px;
+  }
+}
+.explore-intro .lead {
+  margin-top: 6px;
+}
+.creative a {
+  gap: 9px;
+  overflow-wrap: anywhere;
+  color: var(--ink);
+  font-weight: 710;
+  text-decoration: none;
+  letter-spacing: -0.02em;
+}
+.creative a:hover {
+  text-decoration: underline;
+  color: var(--iris);
+}
+.creative .icon {
+  width: 46px;
+  height: 46px;
+  border-radius: 13px;
+}
+.creative svg {
+  width: 32px;
+  height: 32px;
+}
+.discover search {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 225px 160px max-content;
+  gap: 13px;
+  margin-top: 30px;
+}
+.find {
+  position: relative;
+}
+.find svg {
+  position: absolute;
+  top: 50%;
+  left: 15px;
+  transform: translateY(-50%);
+  color: var(--slate);
+}
+.find input,
+.discover search select {
+  padding: 10px 12px;
+  font-weight: 550;
+  border-radius: 12px;
+  background: white;
+  border: 1px solid #b5bdd0;
+  width: 100%;
+  height: 100%;
+  min-height: 48px;
+  min-width: 0;
+}
+.find input {
+  padding-left: 44px;
+  font-weight: 490;
+}
+.find input::placeholder {
+  color: var(--slate);
+}
+.discover .pick-question {
+  padding: 11px 17px;
+  min-height: 48px;
+  color: var(--iris);
+  border-color: var(--accent-outline, #c5bdf4);
+  box-shadow: none;
+}
+.discover .pick-question:disabled {
+  color: var(--slate);
+  border-color: var(--line);
+}
+.found {
+  font-size: 0.92rem;
+  color: var(--slate);
+  min-height: 40px;
+  margin-top: 6px;
+  gap: 12px;
+}
+.found button {
+  color: var(--iris);
+  font-weight: 650;
+  min-height: 42px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  flex-shrink: 0;
+}
+.invitation {
+  background: var(--lilac);
+  border-radius: 20px;
+  margin: 12px 0 36px;
+  padding: 24px;
+}
+.invitation strong {
+  color: var(--iris);
+  font-size: 0.94rem;
+}
+.invitation h2 {
+  font-size: 1.35rem;
+  margin: 4px 0 8px;
+  text-wrap: pretty;
+}
+.invitation p {
+  color: var(--text);
+}
+.invitation .primary {
+  margin-left: auto;
+  flex-shrink: 0;
+}
+.invitation .icon {
+  background: white;
+}
+.discover section .path-head {
+  margin-top: 26px;
+  gap: 8px;
+}
+.discover .path-head a {
+  flex-shrink: 0;
+  min-height: 38px;
+}
+.discover .path-part {
+  padding: 21px;
+  align-items: start;
+  gap: 14px;
+}
+.discover .path-part .icon {
+  width: 52px;
+  height: 52px;
+}
+.discover .path-part .icon svg {
+  width: 37px;
+  height: 37px;
+}
+.discover .path-part p {
+  margin-top: 7px;
+  color: var(--text);
+  font-size: 0.96rem;
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+.discover .path-part small {
+  margin-top: 10px;
+}
+.discover .link-arrow {
+  align-self: center;
+}
+@media (max-width: 1040px) {
+  .discover .path {
+    grid-template-columns: 1fr 1fr;
+  }
+  .discover search {
+    grid-template-columns: minmax(0, 1fr) 218px 144px max-content;
+    gap: 9px;
+  }
+  .discover .pick-question {
+    padding-inline: 12px;
+  }
+  .explore-intro {
+    gap: 17px;
+  }
+}
+@media (max-width: 900px) {
+  .discover search {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin-top: 20px;
+  }
+  .discover .find,
+  .discover search select:first-of-type {
+    grid-column: span 2;
+  }
+  .discover .path-part {
+    padding: 16px;
+    gap: 12px;
+  }
+  .discover .path-part .icon {
+    width: 43px;
+    height: 43px;
+    border-radius: 11px;
+  }
+  .discover .path-part .icon svg {
+    width: 32px;
+    height: 32px;
+  }
+}
+@media (max-width: 550px) {
+  .discover .path-head h2 {
+    font-size: 1.19rem;
+  }
+  .discover .lead {
+    font-size: 1rem;
+    line-height: 1.5;
+    text-wrap: pretty;
+  }
+  .discover section .path-head {
+    margin: 14px 0 10px;
+  }
+  .creative {
+    gap: 14px;
+  }
+  .creative a {
+    font-size: 0.91rem;
+    gap: 6px;
+    line-height: 1.1;
+    min-height: 44px;
+  }
+  .creative .icon {
+    width: 35px;
+    height: 35px;
+    border-radius: 10px;
+  }
+  .creative svg {
+    width: 27px;
+    height: 27px;
+  }
+  .discover search {
+    margin-top: 14px;
+  }
+  .discover search select {
+    padding-inline: 7px;
+  }
+  .invitation {
+    padding: 18px;
+    display: grid;
+    gap: 15px;
+    margin: 7px 0 22px;
+  }
+  .invitation .primary {
+    margin-left: 0;
+  }
+  .invitation .icon {
+    display: none;
+  }
+}
+
+@media (max-width: 380px) {
+  .discover .pick-question {
+    padding-inline: 7px;
+  }
+  .discover .pick-question svg {
+    display: none;
+  }
+}
+
+.grouped-path .path {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.grouped-path section .path-head {
+  align-items: end;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.grouped-path .path-head h2 small {
+  display: block;
+  color: var(--slate);
+  font-weight: 620;
+  font-size: 0.9rem;
+  letter-spacing: 0;
+  margin-bottom: 5px;
+}
+.grouped-path .path-part > div,
+.grouped-path .path-head h2 {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}

@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="theme-color" content="#f7f8fc" />
+    <meta name="description" content="Learn computer science with free interactive lessons. Send a binary signal, trace a Python loop, test a SQL query or make a tiny game. No sign-up." />
+    <link rel="icon" href="/mark.svg" />
+    <title>CS Learn Hub | Free interactive computer science lessons</title>
+    <style>
+      #opening { max-width: 36rem; margin: 12vh auto; padding: 24px; color: #19203d; font: 1rem/1.6 system-ui, sans-serif }
+      #opening > div:first-child { display:flex; align-items:center; gap: 10px; font-size: 1.35rem; font-weight: 700 }
+      #opening p { margin: 18px 0 }
+      #opening button { font: inherit; cursor:pointer; color:white; background:#5744d8; padding:12px 22px; border:1px solid transparent; border-radius:12px }
+    </style>
+    <noscript><style>#opening { display:none }</style></noscript>
+    <script>
+      // Keep the same lesson link if the initial module fails to arrive.
+      (() => {
+        const retry = () => {
+          const panel = document.getElementById('interrupted')
+          if (!panel) return
+          document.getElementById('waiting').hidden = true
+          panel.hidden = false
+          panel.querySelector('button').addEventListener('click', () => location.reload())
+        }
+        const failed = event => {
+          if (!(event.target instanceof HTMLScriptElement) || event.target.type !== 'module') return
+          if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', retry, { once:true })
+          else retry()
+        }
+        window.addEventListener('error', failed, true)
+        window.addEventListener('load', () => window.removeEventListener('error', failed, true), {once:true})
+      })()
+    </script>
+  </head>
+  <body>
+    <div id="root">
+      <div id="opening">
+        <div><img src="/mark.svg" alt="" width="36" height="36" />CS Learn Hub</div>
+        <p id="waiting" role="status">Opening your experiments…</p>
+        <div id="interrupted" hidden>
+          <p role="alert">We couldn’t open the learning tools. Check your connection and try again.</p>
+          <button type="button">Reload this page</button>
+        </div>
+      </div>
+    </div>
+    <noscript>Switch on JavaScript to run the experiments or try <a href="/practice/">computer science practice questions with worked answers</a>.</noscript>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

@@ -1,0 +1,32 @@
+import { test, expect } from '@playwright/test'
+test('run a complete request, investigate a downstream symptom, then resume at the first divergence', async ({
+  page,
+}) => {
+  await page.goto('/#/learn/systems')
+  const button = (name: string) =>
+    page.getByRole('button', { name, exact: !['Page count', 'Decode index', 'Accept?'].includes(name) })
+  await button('Switch 2').click({ timeout: 3000 })
+  await button('3').click()
+  await expect(page.locator('.flow-request')).toContainText('10')
+  await button('Send booking').click()
+  await button('Continue').click()
+  await button('Page count').click()
+  const field = page.getByRole('textbox', { name: 'Expected value' })
+  await field.fill('1')
+  await button('Check diagnosis').click()
+  await expect(page.getByText(/earlier than Page count/)).toBeVisible()
+  await page.reload()
+  await expect(button('Page count')).toHaveAttribute('aria-pressed', 'true')
+  await expect(field).toHaveValue('1')
+  await button('Decode index').click()
+  await field.fill('2')
+  await button('Check diagnosis').click()
+  await expect(page.locator('.flow-stage').first()).toContainText('Expected 2')
+  await button('Continue').click()
+  await button('Switch 2').click()
+  await button('3').click()
+  await button('Accept?').click()
+  await field.fill('yes')
+  await button('Check experiment').click()
+  await expect(button('Continue')).toBeVisible()
+})

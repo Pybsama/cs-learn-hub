@@ -1,0 +1,57 @@
+{
+  "id": "cs50x",
+  "name": "CS50x",
+  "edition": "CS50x 2026",
+  "source": "https://cs50.harvard.edu/x/2026/",
+  "first": "bits",
+  "status": "published",
+  "scene": "harbour",
+  "layout": "compact",
+  "intro": "Start with four switches and see how a computer can represent a number.",
+  "tools": [
+    {
+      "id": "lab",
+      "label": "Pixel postcard",
+      "href": "#/lab"
+    },
+    {
+      "id": "letters",
+      "label": "Inside a letter",
+      "href": "#/letters"
+    },
+    {
+      "id": "patterns",
+      "label": "Draw with code",
+      "href": "#/patterns"
+    },
+    {
+      "id": "studio",
+      "label": "Pocket studio",
+      "href": "#/studio"
+    }
+  ],
+  "completion": {
+    "label": "Open my projects",
+    "href": "#/studio"
+  },
+  "labels": {
+    "reviewTitle": "Start with a signal",
+    "reviewAction": "Light the lighthouse",
+    "completionTitle": "Pocket studio",
+    "completionPrompt": "You’ve finished every lesson. What would you change if you made a project for someone else?"
+  },
+  "lessonTools": {
+    "*": "lab",
+    "codes": "letters",
+    "strings": "letters",
+    "c-values": "patterns",
+    "c-math": "patterns",
+    "c-branch": "patterns",
+    "c-loop": "patterns",
+    "functions": "patterns",
+    "recursion": "patterns",
+    "studio": "studio",
+    "systems": "studio",
+    "design": "studio"
+  }
+}

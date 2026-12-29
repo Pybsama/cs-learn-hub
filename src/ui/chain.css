@@ -1,0 +1,111 @@
+.chain-list {
+  display: flex;
+  gap: 10px;
+}
+.chain-list > * {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+  border: 2px solid #a39bd5;
+  background: #f2f3ff;
+  padding: 0;
+  font-family: var(--mono);
+  text-align: center;
+  border-radius: 12px;
+  overflow: hidden;
+  color: #26244d;
+  opacity: 1;
+  box-shadow: 0 4px #8477c5;
+}
+.chain-list small {
+  background: #dcd6ff;
+  font:
+    640 0.83rem "DM Sans",
+    sans-serif;
+  padding: 6px 0;
+}
+.chain-list b {
+  font-size: 1.5rem;
+  padding: 7px 0;
+}
+.chain-list span {
+  padding: 5px 0;
+  border-top: 1px solid #c1c3df;
+  font-weight: 580;
+  font-size: 0.94rem;
+}
+.chain-list [data-hot="true"] {
+  background: #ffda87;
+  border-color: white;
+}
+.chain-list [data-outside="true"] {
+  border-style: dashed;
+  border-color: #69599c;
+  box-shadow: none;
+}
+.chain-outside {
+  display: block;
+  font:
+    550 0.92rem / 1.4 "DM Sans",
+    sans-serif;
+  margin-top: 7px;
+  color: #d9e6ff;
+}
+.chain-list button:enabled:hover {
+  transform: translateY(-3px);
+}
+.chain-pointer {
+  align-self: flex-start;
+  background: #211d42;
+  padding: 6px 16px;
+  border-radius: 9px;
+  font-family: var(--mono);
+}
+.chain-pointer b {
+  color: var(--light);
+}
+.chain-status {
+  font-size: 0.93rem;
+  min-height: 2.8em;
+}
+.chain-editor label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 9px;
+  margin: 20px 0 0;
+  font-weight: 660;
+}
+.chain-editor .lab-pick {
+  margin-top: 12px;
+}
+.chain-editor select {
+  padding: 9px 15px;
+  min-width: 43%;
+  min-height: 45px;
+  border: 1px solid #b9c0db;
+  background: white;
+  color: var(--ink);
+  border-radius: 10px;
+  font-family: var(--mono);
+}
+@media (max-width: 800px) {
+  .chain-list {
+    gap: 6px;
+  }
+  .chain-list span {
+    font-size: 0.82rem;
+  }
+  .chain-list b {
+    font-size: 1.2rem;
+  }
+  .chain-list small {
+    font-size: 0.77rem;
+  }
+  .chain-status {
+    font-size: 0.86rem;
+  }
+  .chain-editor .lab-buttons button {
+    padding-inline: 11px;
+  }
+}

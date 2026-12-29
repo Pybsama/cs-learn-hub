@@ -1,0 +1,2 @@
+# Optional independent reference for the Flask lessons
+Flask==3.1.3

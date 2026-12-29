@@ -1,0 +1,159 @@
+.home .text-intro {
+  grid-template-columns: minmax(0, 1fr);
+  border-inline-start: 6px solid var(--iris);
+}
+.home .text-intro .lead {
+  max-width: 65ch;
+}
+.home .course-art img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.home .experience,
+.home .suggestion {
+  overflow-wrap: anywhere;
+}
+.home .ferry-sign {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  justify-content: end;
+  background: #877aca;
+  aspect-ratio: auto;
+}
+.ferry-sign .ferry-sky {
+  flex: 1;
+  width: 100%;
+  height: 0;
+  min-height: 0;
+  background: linear-gradient(#635bab, #877aca 94%);
+}
+.ferry-sign .sign-ferry {
+  max-height: none;
+  background: transparent;
+}
+.ferry-editor {
+  background: #1a2344;
+  color: white;
+  padding: 24px 10px 30px;
+  text-align: center;
+}
+.ferry-editor p {
+  font-weight: 620;
+  margin-bottom: 10px;
+}
+.ferry-code {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font: 600 1.1rem var(--mono);
+  color: #ffda87;
+}
+.ferry-code code {
+  color: #e0e8fe;
+  font: inherit;
+  white-space: pre;
+}
+.ferry-code input {
+  width: 14ch;
+  min-width: 0;
+  margin: 0 2px;
+  text-align: center;
+  padding: 9px 4px;
+  background: #101731;
+  border: 1px solid #8994be;
+  border-radius: 7px;
+}
+.ferry-code input:focus-visible {
+  outline-color: #ffda87;
+}
+.outline-heading,
+.outline-heading a {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-weight: 680;
+}
+.outline-heading {
+  overflow-wrap: anywhere;
+  justify-content: space-between;
+  margin: 36px 0 8px;
+}
+.outline-heading a {
+  min-height: 44px;
+}
+.outline-heading p {
+  font-size: 0.94rem;
+  color: var(--slate);
+  font-weight: 500;
+  margin-top: 3px;
+}
+.course-outline section {
+  display: grid;
+  grid-template-columns: minmax(12rem, 1fr) minmax(0, 3fr);
+  gap: 20px;
+  padding: 19px 0;
+  border-top: 1px solid var(--line);
+}
+.course-outline .path-head {
+  margin: 0;
+  display: block;
+  align-self: center;
+}
+.course-outline .path-head h2 {
+  font-size: 1.15rem;
+  letter-spacing: -0.022em;
+}
+.course-outline .path-head a {
+  display: inline-flex;
+  font-size: 0.9rem;
+  min-height: 34px;
+}
+.course-outline .path-part {
+  padding: 18px;
+  gap: 14px;
+}
+.course-outline .icon {
+  width: 50px;
+  height: 50px;
+}
+.course-outline .icon svg {
+  width: 35px;
+  height: 35px;
+}
+@media (max-width: 1040px) {
+  .course-outline section {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+  .course-outline .path-head {
+    display: flex;
+  }
+}
+@media (max-width: 800px) {
+  .ferry-sign .ferry-sky {
+    max-height: 42px;
+  }
+  .ferry-editor {
+    padding-block: 14px 20px;
+  }
+  .ferry-code {
+    font-size: 1rem;
+  }
+  .course-outline .path-part {
+    padding: 14px;
+  }
+}
+@media (max-width: 380px) {
+  .home .controls .actions > a {
+    flex: 1 1 auto;
+    padding-inline: 10px;
+  }
+  .home .actions .secondary svg {
+    display: none;
+  }
+}

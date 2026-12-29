@@ -1,0 +1,63 @@
+.flow-request {
+  font: 570 0.94rem / 1.6 var(--mono);
+  text-align: center;
+  background: #151d38;
+  border: 1px solid #828fbc;
+  border-radius: 12px;
+  padding: 12px 6px;
+}
+.flow-request b {
+  color: var(--light);
+}
+.flow-log {
+  display: grid;
+  gap: 7px;
+}
+.flow-stage {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  padding: 9px 13px;
+  text-align: left;
+  gap: 0 10px;
+  background: #1a2447dc;
+  border-radius: 10px;
+  font-size: 0.96rem;
+  border: 1px solid transparent;
+}
+.flow-stage small {
+  display: grid;
+  place-items: center;
+  background: #384569;
+  color: #f5f7ff;
+  border-radius: 7px;
+  min-width: 26px;
+  min-height: 26px;
+  padding-inline: 0.2em;
+  font-weight: 690;
+}
+.flow-stage code {
+  color: var(--light);
+  font-weight: 670;
+}
+.flow-stage > span:not(.sr-only) {
+  grid-column: 2 / -1;
+  font-size: 0.9rem;
+}
+button.flow-stage {
+  border-color: #94a1c4;
+}
+button.flow-stage:enabled:hover {
+  border-color: var(--light);
+}
+.flow-stage[aria-pressed="true"] {
+  background: #edeaff;
+  color: #21294c;
+  border-color: white;
+}
+.flow-stage[aria-pressed="true"] code {
+  color: #4b38b4;
+}
+.flow-controls .switch {
+  min-height: 95px;
+}

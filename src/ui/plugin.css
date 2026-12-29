@@ -1,0 +1,63 @@
+.scene.plugin-scene {
+  aspect-ratio: auto;
+  display: grid;
+  place-items: center;
+  padding: clamp(1.5rem, 5vw, 4rem);
+  background: var(--ink);
+  color: white;
+}
+.plugin-scene strong {
+  display: block;
+  color: #b3e6df;
+  margin-bottom: 0.8rem;
+}
+.plugin-scene p {
+  font-size: 1.25rem;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.plugin-workshop {
+  display: grid;
+  gap: 1rem;
+  max-width: 56rem;
+  margin: 0 auto;
+}
+.plugin-editor {
+  display: grid;
+  gap: 0.5rem;
+  font-weight: 650;
+  min-width: 0;
+}
+.plugin-editor textarea {
+  width: 100%;
+  min-width: 0;
+  padding: 1rem;
+  border: 1px solid var(--slate);
+  border-radius: 0.75rem;
+  font-family: var(--mono);
+  font-weight: 400;
+  resize: vertical;
+}
+.plugin-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+  border: 0;
+  min-width: 0;
+  padding: 0;
+}
+.lesson-view .plugin-editor,
+.lesson-view .plugin-options {
+  margin: 1rem 0 1.25rem;
+}
+.plugin-options button {
+  padding-inline: 0.5rem;
+}
+.plugin-scene > div,
+.plugin-workshop > * {
+  min-width: 0;
+}
+.plugin-workshop pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}

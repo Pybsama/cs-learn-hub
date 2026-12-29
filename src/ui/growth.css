@@ -1,0 +1,121 @@
+.cost-list div {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  flex: 1;
+}
+.bars {
+  display: grid;
+  gap: 15px;
+}
+.bars p,
+.cost-range span {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 0.94rem;
+  font-weight: 560;
+  color: #f8f9ff;
+  margin-bottom: 6px;
+}
+.bars b,
+.cost-range b,
+.cost-list dd {
+  font: 650 1.05rem var(--mono);
+  color: var(--light);
+}
+.bars > div > div {
+  height: 12px;
+  background: #0f1a38;
+  border-radius: 5px;
+  overflow: hidden;
+}
+.bars i {
+  display: block;
+  height: 100%;
+  background: var(--light);
+  border-radius: 5px;
+}
+.bars > div:nth-child(2) i {
+  background: #ffda83;
+}
+.bars > div:nth-child(3) i {
+  background: #bfa1fd;
+}
+.cost-range {
+  display: block;
+  min-width: 0;
+}
+.cost-range input {
+  display: block;
+  min-width: 0;
+  width: 100%;
+  accent-color: #79e9cf;
+  min-height: 35px;
+  margin: 0;
+}
+.cost-caption {
+  color: #e0e9fc;
+  font-size: 0.9rem;
+}
+.cost-list {
+  display: flex;
+  justify-content: space-around;
+  align-items: stretch;
+  text-align: center;
+  font-size: 0.83rem;
+  gap: 9px;
+  background: #161c39b8;
+  margin: 0;
+  padding: 14px 10px;
+  border-radius: 12px;
+}
+.cost-list dd {
+  margin: 6px 0 0;
+}
+.arranged {
+  display: flex;
+  gap: 7px;
+  justify-content: center;
+}
+.arranged b {
+  flex: 1;
+  border-radius: 9px;
+  max-width: 64px;
+  background: #f5f7ff;
+  box-shadow: 0 4px #a4b7db;
+  font: 740 1.25rem var(--mono);
+  color: #272747;
+  text-align: center;
+  padding: 10px 0;
+}
+.lab-buttons.tiles button {
+  font: 660 1.1rem var(--mono);
+  min-width: 40px;
+  max-width: 75px;
+  padding: 10px;
+}
+.lab-buttons.tiles button:disabled {
+  background: #ecedf6;
+  color: #696f84;
+  text-decoration: line-through;
+}
+@media (max-width: 800px) {
+  .bars {
+    gap: 10px;
+  }
+  .bars p,
+  .cost-range span {
+    font-size: 0.85rem;
+  }
+  .cost-list {
+    font-size: 0.78rem;
+  }
+  .cost-caption {
+    font-size: 0.82rem;
+  }
+  .bars > div > div {
+    height: 10px;
+  }
+}

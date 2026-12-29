@@ -1,0 +1,10 @@
+{
+  "id": "signals-demo",
+  "name": "Lamp Lab",
+  "edition": "Lamp Lab 1",
+  "source": "https://cslearnhub.vercel.app/",
+  "first": "signals-demo-weights",
+  "status": "draft",
+  "intro": "Combine light signals to send a number.",
+  "credits": "An original CS Learn Hub lesson."
+}

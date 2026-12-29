@@ -1,0 +1,86 @@
+import type { Evidence } from '../../curriculum/courseTypes'
+
+function verified(source: string, unit: string[], browser: string[] = []): Evidence {
+  return { source, status: 'verified', unit, browser }
+}
+
+// These are review decisions. File presence alone never promotes an activity.
+const c = (file: string) => verified(`c/${file}`, ['c', 'c-reference', 'expression'], ['code'])
+export default {
+  bits: verified(
+    'signals',
+    ['signals', 'feedbackHistory', 'reviewChoices', 'return', 'explore'],
+    [
+      'lesson',
+      'signals',
+      'review',
+      'history',
+      'loading',
+      'about',
+      'author',
+      'data',
+      'backupRecovery',
+      'resilience',
+      'continuation',
+      'revisit',
+    ],
+  ),
+  codes: verified('codes', ['codes', 'letters'], ['sequence', 'letters']),
+  pixels: verified(
+    'pixels',
+    ['pixels', 'postcard', 'pattern', 'reviewChoices'],
+    ['sequence', 'keyboard', 'lab', 'pattern', 'reviewChoices'],
+  ),
+  events: verified('blocks', ['blocks', 'transfer'], ['blocks', 'keyboard']),
+  loops: verified('blocks', ['blocks', 'transfer'], ['blocks', 'keyboard', 'revisit']),
+  conditions: verified('conditions', ['conditions']),
+  'c-values': c('values'),
+  'c-math': c('math'),
+  'c-branch': verified(
+    'c/branch',
+    ['c', 'interval', 'expression', 'c-reference', 'pattern', 'transfer'],
+    ['code', 'pattern'],
+  ),
+  'c-loop': c('loops'),
+  functions: c('functions'),
+  arrays: verified('arrays/indexed', ['row', 'transfer'], ['row']),
+  strings: verified('arrays/strings', ['tape', 'letters'], ['tape', 'letters']),
+  'array-calls': verified('arrays/calls', ['shared', 'c-reference', 'transfer'], ['shared']),
+  search: verified('algorithms/search', ['search'], ['search']),
+  sorting: verified('algorithms/sort', ['sort'], ['sort']),
+  recursion: verified('algorithms/recursion', ['recursion', 'c-reference']),
+  growth: verified('algorithms/growth', ['growth', 'storage'], ['growth', 'workloads']),
+  addresses: verified('memory/addresses', ['memory'], ['memory']),
+  lifetime: verified('memory/lifetime', ['memory'], ['memory']),
+  files: verified('memory/files', ['file', 'c-reference', 'transfer'], ['files']),
+  lists: verified('structures/lists', ['chain', 'transfer'], ['chain']),
+  queues: verified('structures/queues', ['line', 'transfer'], ['line']),
+  trees: verified('structures/trees', ['tree'], ['tree']),
+  hash: verified('structures/hash', ['buckets'], ['buckets']),
+  'py-loop': verified('python/loops', ['pyLoop', 'python-reference', 'c-reference'], ['pyLoop']),
+  'py-data': verified('python/data', ['pyData', 'python-reference'], ['pyData']),
+  'py-input': verified('python/input', ['pyInput', 'python-reference'], ['pyInput']),
+  'sql-filter': verified(
+    'sql/filter',
+    ['query', 'typedQuery', 'sql-reference'],
+    ['query', 'typedQuery'],
+  ),
+  'sql-join': verified('sql/links', ['join', 'sql-reference'], ['join']),
+  'sql-group': verified('sql/counts', ['aggregate', 'sql-reference', 'transfer'], ['aggregate']),
+  decisions: verified('ai/trees', ['decision'], ['decision']),
+  examples: verified('ai/examples', ['neighbor'], ['neighbor']),
+  claims: verified('ai/claims', ['report', 'transfer'], ['report']),
+  html: verified('web/html', ['markup'], ['markup']),
+  css: verified('web/css', ['cascade'], ['cascade']),
+  javascript: verified('web/javascript', ['listener'], ['listener']),
+  routes: verified('flask/routes', ['dispatch', 'flask-reference'], ['dispatch']),
+  state: verified('flask/state', ['visits', 'flask-reference'], ['visits']),
+  templates: verified('flask/templates', ['render', 'flask-reference', 'transfer'], ['render']),
+  systems: verified('synthesis/systems', ['pipeline'], ['pipeline']),
+  design: verified('synthesis/design', ['trade'], ['trade']),
+  studio: verified(
+    'synthesis/studio',
+    ['device', 'project', 'maker', 'projects', 'offline', 'python-reference'],
+    ['maker', 'workshop'],
+  ),
+} satisfies Record<string, Evidence>

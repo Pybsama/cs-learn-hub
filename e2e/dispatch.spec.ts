@@ -1,0 +1,41 @@
+import { expect, test } from '@playwright/test'
+test('trace a missing path and a method mismatch before reaching the intended view', async ({
+  page,
+}) => {
+  await page.goto('/#/learn/routes')
+  const path = page.getByRole('textbox', { name: 'Path' })
+  const reply = page.locator('.route-response')
+  await expect(reply).toContainText('405', { timeout: 3000 })
+  await path.fill('/missing')
+  await expect(reply).toContainText('404')
+  await page.getByRole('button', { name: 'Check request' }).click()
+  await expect(page.getByText(/404 · No route pattern/)).toBeVisible()
+  await page.reload()
+  await expect(path).toHaveValue('/missing')
+  await path.fill('/ring')
+  await page.getByRole('button', { name: 'POST' }).click()
+  await expect(reply).toContainText('200')
+  await expect(reply).toContainText('Rang')
+  await page.getByRole('button', { name: 'Check request' }).click()
+  await page.getByRole('button', { name: 'Continue' }).click()
+  await path.fill('/stop/08')
+  await expect(reply).toContainText('Stop 8')
+  await page.getByRole('button', { name: 'Check request' }).click()
+  await expect(page.getByRole('button', { name: 'Continue' })).toBeVisible()
+})
+test('an incoming request stays fixed while the learner repairs the server in stages', async ({
+  page,
+}) => {
+  await page.goto('/#/author/routes/shout')
+  const reply = page.locator('.route-response')
+  await expect(reply).toContainText('404')
+  await page.getByRole('textbox', { name: 'Path' }).fill('/shout')
+  await expect(reply).toContainText('405')
+  await page.getByRole('button', { name: 'POST' }).click()
+  await expect(reply).toContainText('Blue')
+  await page.getByRole('button', { name: 'request.form' }).click()
+  await expect(reply).toContainText('Gold')
+  await expect(page.locator('.route-request')).toContainText('POST /shout?item=Blue')
+  await page.getByRole('button', { name: 'Check handler' }).click()
+  await expect(page.getByRole('button', { name: 'Try again' })).toBeVisible()
+})

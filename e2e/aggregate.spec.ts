@@ -1,0 +1,38 @@
+import { test, expect } from '@playwright/test'
+test('inspect the empty club, see the placeholder counted and repair it across a reload', async ({
+  page,
+}) => {
+  await page.goto('/#/learn/sql-group')
+  const group = page.getByRole('combobox', { name: 'Inspect group' })
+  await group.selectOption({ label: 'Ski · 2' }, { timeout: 2500 })
+  await expect(page.locator('.tally-trace')).toContainText('1 counted')
+  await page.getByRole('button', { name: 'Check counts' }).click()
+  await expect(page.getByText(/Ski.*placeholder/)).toBeVisible()
+  await page.getByRole('combobox', { name: 'Count', exact: true }).selectOption('match')
+  await expect(page.locator('.tally-trace')).toContainText('0 counted')
+  await page.reload()
+  await expect(page.getByRole('combobox', { name: 'Count', exact: true })).toHaveValue('match')
+  await page.getByRole('button', { name: 'Check counts' }).click()
+  await expect(page.getByRole('button', { name: 'Continue' })).toBeVisible()
+})
+
+test('the locker report distinguishes a missing tag from a repeated one', async ({ page }) => {
+  await page.goto('/#/author/sql-group/tracking')
+  const choice = (name: string) => page.getByRole('combobox', { name, exact: true })
+  const send = page.getByRole('button', { name: 'Audit lockers' })
+  await choice('Join').selectOption('left')
+  await choice('Group by').selectOption('id')
+  await choice('Count').selectOption('match')
+  await send.click()
+  await expect(page.getByText(/East has 2.*no tag/)).toBeVisible()
+  await choice('Count').selectOption('tag')
+  await send.click()
+  await expect(page.getByText(/West has 3.*bag/)).toBeVisible()
+  await choice('Inspect group').selectOption({ label: 'West · 5' })
+  await expect(page.locator('.query-inspect')).toContainText('3 counted')
+  await choice('Count').selectOption('unique')
+  await expect(page.locator('.query-inspect')).toContainText('2 counted')
+  await expect(page.locator('.sql-status')).toContainText('4 East 1 · 5 West 2 · 7 Loft 0')
+  await send.click()
+  await expect(page.getByText('Your report keeps missing and repeated tags straight')).toBeVisible()
+})

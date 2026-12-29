@@ -1,0 +1,316 @@
+.patterns {
+  max-width: 1040px;
+  margin-inline: auto;
+  overflow-wrap: anywhere;
+}
+.patterns .lead {
+  max-width: 68ch;
+}
+.rule-studio {
+  --inset: clamp(20px, 3.2vw, 38px);
+  margin-top: 24px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-areas: "input display" "project display";
+  grid-template-rows: auto 1fr;
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  background: white;
+  box-shadow: 0 6px 18px #24214b09;
+}
+.rule-input {
+  grid-area: input;
+  padding: var(--inset) var(--inset) 0;
+}
+.rule-project {
+  grid-area: project;
+  padding: 0 var(--inset) var(--inset);
+}
+.rule-studio label {
+  display: block;
+  font-size: 1.1rem;
+  font-weight: 750;
+}
+.rule-studio textarea,
+.rule-studio select {
+  display: block;
+  width: 100%;
+  margin-top: 9px;
+  border: 1px solid #8993ae;
+  border-radius: 11px;
+  background-color: var(--paper);
+  padding: 12px;
+}
+.rule-studio textarea {
+  font: 620 1.14rem / 1.45 var(--mono);
+  font-variant-ligatures: none;
+  color: #4936b5;
+  resize: vertical;
+}
+.rule-studio select {
+  font:
+    560 1rem / 1.4 "DM Sans",
+    sans-serif;
+}
+.rule-studio p,
+.rule-export p {
+  color: var(--text);
+  margin-top: 9px;
+}
+.rule-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-top: 16px;
+}
+.rule-studio .secondary {
+  min-height: 44px;
+  padding: 9px 16px;
+}
+.rule-presets .secondary[aria-pressed="true"] {
+  color: #4936b5;
+  background: var(--lilac);
+  border-color: var(--iris);
+}
+.rule-studio .secondary:disabled {
+  color: var(--slate);
+  background: var(--paper);
+  box-shadow: none;
+}
+.rule-studio .bare,
+.rule-studio summary {
+  color: var(--iris);
+  font-weight: 670;
+  text-align: left;
+}
+.rule-studio summary {
+  padding-block: 13px;
+}
+.rule-studio details {
+  margin-top: 8px;
+}
+.rule-studio details[open] {
+  margin-bottom: 17px;
+}
+.rule-studio details a {
+  display: inline-block;
+  margin-top: 12px;
+}
+.patterns code {
+  font-variant-ligatures: none;
+  font-family: var(--mono);
+  font-size: 0.93em;
+  font-weight: 600;
+  white-space: pre-wrap;
+}
+.rule-compare,
+.kept-rule {
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+}
+.kept-rule {
+  margin-top: 20px;
+}
+.kept-rule p {
+  font-size: 0.92rem;
+  color: var(--slate);
+}
+.rule-project .note {
+  margin: 10px 0 20px;
+}
+.pixel-comparison {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  margin: 16px 0;
+  flex-wrap: wrap;
+}
+.pixel-comparison > :last-child {
+  flex: 1 1 10rem;
+  min-width: 0;
+}
+.pixel-comparison code {
+  display: block;
+  margin-top: 5px;
+}
+.mini-rule .dots {
+  width: 96px;
+  padding: 10px;
+  border-radius: 14px;
+  background: #171d3c;
+  gap: 3px;
+}
+.mini-rule .dots i {
+  width: 100%;
+  height: auto;
+  border-radius: 3px;
+}
+.rule-display {
+  grid-area: display;
+  padding: var(--inset);
+  background:
+    radial-gradient(#c5d1ff16 1px, transparent 1px) 0 0 / 19px 19px,
+    linear-gradient(165deg, #29265c, #171f42 64%, #152441);
+  color: white;
+  border-radius: 0 23px 23px 0;
+}
+.rule-display-top,
+.pixel-calculation > div,
+.rule-export {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+.rule-display-top b {
+  font-size: 1.17rem;
+  letter-spacing: -0.02em;
+}
+.rule-display-top span {
+  color: #ccc8fe;
+  font-weight: 560;
+}
+.rule-grid {
+  display: grid;
+  width: 100%;
+  max-width: 342px;
+  margin: 26px auto 22px;
+  grid-template-columns: min(1.75rem, 12%) repeat(5, minmax(0, 1fr));
+  align-items: center;
+  gap: 8px;
+  text-align: center;
+  color: #c1c8ed;
+  font: 640 1rem / 1.3 var(--mono);
+}
+.rule-grid .axis-corner {
+  font-size: 0.78rem;
+}
+.rule-tile {
+  display: contents;
+}
+.rule-grid span[data-lit="true"] {
+  color: #80f5df;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.rule-grid button {
+  min-width: 0;
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 18%;
+  color: #c2c8e6;
+  background: #394370;
+  box-shadow: inset 0 0 0 1px #6775ac;
+  font: inherit;
+}
+.rule-grid button[data-state="on"] {
+  background: #ffdc84;
+  color: #483017;
+  box-shadow:
+    inset 0 -3px 1px #f7ae56,
+    0 2px 18px #ffb53f38;
+}
+.rule-grid button[data-state="stopped"] {
+  background: #783b4d;
+  color: white;
+  box-shadow: inset 0 0 0 1px #e7868f;
+}
+.rule-grid button[aria-pressed="true"] {
+  outline: 3px solid #86f7e0;
+  outline-offset: 1px;
+}
+.rule-grid button:hover {
+  outline: 2px solid white;
+  outline-offset: 1px;
+}
+.rule-grid button:focus-visible {
+  outline: 3px dashed white;
+  outline-offset: 2px;
+}
+.rule-display .pixel-details {
+  color: #d2dafa;
+  font-size: 0.95rem;
+  text-align: center;
+}
+.pixel-calculation {
+  background: #101531;
+  border-radius: 17px;
+  margin-top: 20px;
+  padding: 18px 20px;
+  border: 1px solid #464f7c;
+}
+.pixel-calculation > div {
+  font: 660 1.06rem / 1.5 var(--mono);
+  margin-bottom: 8px;
+  color: #8ef6e1;
+}
+.pixel-calculation p {
+  color: #e0e6ff;
+}
+.pixel-calculation code {
+  display: block;
+  padding: 4px 0;
+  color: #ffe29d;
+}
+.rule-export {
+  margin: 28px 0;
+  gap: 19px;
+}
+.rule-export h2 {
+  font-size: 1.3rem;
+}
+.rule-export .notice {
+  width: 100%;
+}
+.rule-export .notice .actions {
+  margin-top: 16px;
+}
+@media (max-width: 800px) {
+  .rule-studio {
+    grid-template-areas: "input" "display" "project";
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto;
+  }
+  .rule-display {
+    border-radius: 0;
+  }
+  .rule-grid {
+    max-width: 290px;
+    margin-block: 18px;
+  }
+  .rule-input {
+    padding-bottom: 6px;
+  }
+  .rule-compare {
+    border: 0;
+  }
+}
+@media (max-width: 440px) {
+  .rule-studio {
+    --inset: 16px;
+  }
+  .rule-presets .secondary {
+    font-size: 0.92rem;
+    padding-inline: 9px;
+  }
+  .rule-grid {
+    gap: 6px;
+  }
+  .rule-display-top {
+    gap: 5px;
+  }
+  .pixel-calculation {
+    padding: 14px;
+  }
+}
+@media (forced-colors: active) {
+  .rule-grid button[aria-pressed="true"] {
+    outline: 3px double Highlight;
+    outline-offset: -4px;
+  }
+  .rule-grid button:focus-visible {
+    outline: 3px dashed Highlight;
+    outline-offset: 2px;
+  }
+}

@@ -1,0 +1,122 @@
+.news-sheet {
+  background: #fffaf1;
+  padding: 18px 21px;
+  color: #202943;
+  border-radius: 12px;
+  border-top: 5px solid #ffbb92;
+  box-shadow: 0 6px 0 #151f35;
+}
+.news-sheet h2 {
+  margin: 0 0 11px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 1.13rem;
+  font-weight: 760;
+}
+.news-sheet h2 svg {
+  flex-shrink: 0;
+}
+.record-slip {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  border-top: 1px dashed #b7ab9e;
+  padding: 12px 0;
+  gap: 12px;
+  font-size: 0.96rem;
+  line-height: 1.5;
+  align-items: center;
+}
+.record-slip b {
+  color: #94461d;
+  font-family: var(--mono);
+}
+.record-slip button {
+  border: 1.5px solid #bb916c;
+  font-weight: 670;
+  font-size: 0.87rem;
+  color: #682b0c;
+  background: #ffecd2;
+  border-radius: 10px;
+  min-height: 44px;
+  padding-inline: 8px;
+  min-width: 58px;
+}
+.record-slip button[aria-pressed="true"] {
+  color: white;
+  background: #733612;
+  border-color: #622d0d;
+}
+.record-slip button:enabled:hover {
+  outline: 1px solid #72300b;
+}
+.record-slip button:disabled[aria-pressed="false"] {
+  color: #605466;
+  background: #f5f1ec;
+}
+.lab-scene .record-slip button:focus-visible {
+  outline-color: #3b26cf;
+}
+.report-line {
+  padding: 14px 18px;
+  background: #f3f1ff;
+  border-left: 4px solid var(--iris);
+  border-radius: 4px 10px 10px 4px;
+  line-height: 1.5;
+  font-weight: 625;
+  margin: 20px 0;
+}
+.report-preview {
+  padding: 19px 22px;
+  border-radius: 14px;
+  background: #131b34;
+}
+.report-preview strong {
+  color: var(--light);
+}
+.report-preview p {
+  margin: 9px 0 0;
+  line-height: 1.5;
+  font-size: 0.96rem;
+}
+.report-preview p[data-reading] {
+  padding: 8px 10px;
+  border-left: 3px solid transparent;
+  color: #c6d0e7;
+}
+.report-preview p[data-reading="true"] {
+  background: #293453;
+  border-color: var(--light);
+  color: white;
+}
+@media (max-width: 540px) {
+  .news-sheet,
+  .report-preview {
+    padding: 13px;
+  }
+  .record-slip {
+    gap: 8px;
+    padding: 9px 0;
+    font-size: 0.9rem;
+  }
+  .record-slip button {
+    min-width: 50px;
+  }
+  .report-preview p {
+    font-size: 0.91rem;
+  }
+}
+
+.source-question {
+  font-size: 0.95rem;
+  margin: 0 0 12px;
+  line-height: 1.45;
+}
+.restore-records {
+  color: var(--light);
+  font-weight: 680;
+  min-height: 44px;
+  margin-top: 8px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}

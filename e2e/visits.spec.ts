@@ -1,0 +1,25 @@
+import { test, expect } from '@playwright/test'
+test('construct and revise a two-visit experiment, then inspect what each browser can read', async ({
+  page,
+}) => {
+  await page.goto('/#/learn/state')
+  const button = (name: string) => page.getByRole('button', { name, exact: true })
+  await button('Add Jo sets Rain').click({ timeout: 3000 })
+  await button('Add Mira reads').click()
+  await button('Compare replies').click()
+  await expect(page.getByText(/same replies so far/)).toBeVisible()
+  await page.reload()
+  await button('Undo step').click()
+  await button('Add Jo reads').click()
+  const replies = page.getByRole('table')
+  await expect(replies.getByRole('row').last()).toContainText('Sun')
+  await expect(replies.getByRole('row').last()).toContainText('Rain')
+  await button('Compare replies').click()
+  await button('Continue').click()
+  await page.getByRole('combobox', { name: 'Tune', exact: true }).selectOption('session')
+  await button('Request 1').click()
+  await expect(page.locator('.visit-next')).toContainText('Mira · Jazz')
+  await expect(page.locator('.visit-next')).toContainText('Jo · Quiet')
+  await button('Check storage').click()
+  await expect(button('Continue')).toBeVisible()
+})

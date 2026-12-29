@@ -1,0 +1,16 @@
+{
+  "id": "boundaries",
+  "name": "Boundary Lab",
+  "edition": "Boundary Lab 1",
+  "source": "https://docs.python.org/3/reference/expressions.html#comparisons",
+  "first": "boundary-capacity",
+  "status": "draft",
+  "intro": "Test a ferry rule on both sides of the last available seat.",
+  "title": "Where does the rule change?",
+  "theme": "#14604e",
+  "layout": "outline",
+  "tools": [{ "id": "capacity", "label": "Capacity workshop" }],
+  "lessonTools": { "*": "capacity" },
+  "completion": { "label": "Explore another case", "href": "#/boundaries/tools/capacity" },
+  "credits": "An original CS Learn Hub example about boundary conditions."
+}

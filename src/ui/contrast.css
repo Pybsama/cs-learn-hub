@@ -1,0 +1,102 @@
+/* Keep the light/dark puzzle readable in monochrome. */
+.pixel-rule i:not(.lit) {
+  border: 2px solid #364166;
+  background: transparent;
+}
+.read-row .dots i[data-lit="false"],
+.tiny-picture i[data-on="false"] {
+  border: 2px solid #a1accf;
+  background: transparent;
+}
+.read-row .marked .dots i[data-lit="false"] {
+  border-color: #dedbfc;
+}
+.read-row .marked > span:first-child {
+  font-weight: 850;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+/* Keep native controls and text in the chosen system palette. Only original
+ * artwork with its own background keeps its inks. Values have text equivalents. */
+@media (forced-colors: active) {
+  :is(button, .primary, .secondary, .path-part) {
+    outline: 1px solid ButtonText;
+    outline-offset: -1px;
+  }
+  button:disabled {
+    outline-color: GrayText;
+  }
+  :is(
+    button[aria-pressed="true"],
+    a[aria-current],
+    .read-row .marked,
+    [data-current="true"],
+    [data-active="true"],
+    [data-hot="true"],
+    [data-trail="true"],
+    [data-compare="true"],
+    [data-next="true"]
+  ) {
+    outline: 3px double Highlight;
+    outline-offset: -3px;
+  }
+  :is(button, input, a, select, summary, textarea):focus-visible {
+    outline: 3px dashed Highlight;
+    outline-offset: 2px;
+  }
+  .read-row > div:not(.marked) {
+    border-color: Canvas;
+  }
+  .dock-square i,
+  .crate,
+  .project-image,
+  .ink-bar i {
+    forced-color-adjust: none;
+  }
+  .dock-square i {
+    background: CanvasText;
+  }
+  .dots i,
+  .pixel-rule i,
+  .tiny-picture i,
+  .lamp i,
+  .slider,
+  .meter i,
+  .level-meter i {
+    forced-color-adjust: none;
+    border: 2px solid CanvasText;
+    background: Canvas;
+    box-shadow: none;
+  }
+  .read-row .dots i[data-lit="false"],
+  .read-row .marked .dots i[data-lit="false"],
+  .pixel-rule i:not(.lit),
+  .tiny-picture i[data-on="false"] {
+    border-color: CanvasText;
+    background: Canvas;
+  }
+  .dots i[data-lit="true"],
+  .tiny-picture i[data-on="true"],
+  .pixel-rule i.lit,
+  .slider span,
+  .lamp[data-on="true"] i,
+  .level-meter i[data-on="true"],
+  .meter i[data-active="true"] {
+    forced-color-adjust: none;
+    border: 0;
+    background: CanvasText;
+    box-shadow: none;
+  }
+  .slider {
+    padding: 2px;
+  }
+  .read-row .dots i[data-lit="true"] {
+    border: none;
+  }
+  .tree-map,
+  .map-plot {
+    forced-color-adjust: none;
+    background: #19203d;
+  }
+}

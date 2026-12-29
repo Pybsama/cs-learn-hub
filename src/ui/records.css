@@ -1,0 +1,92 @@
+.records {
+  width: 100%;
+  table-layout: fixed;
+  text-align: left;
+  border-spacing: 0;
+  border-radius: 12px;
+  border: 1px solid #909ec1;
+  background: #1b2746;
+  color: #f8fbff;
+  font: 500 0.87rem / 1.35 var(--mono);
+}
+.records caption {
+  text-align: left;
+  font:
+    650 0.94rem / 1.4 "DM Sans",
+    system-ui,
+    sans-serif;
+  padding-bottom: 7px;
+  color: inherit;
+}
+.records td,
+.records th {
+  padding: 8px 10px;
+  overflow-wrap: anywhere;
+}
+.records tr + tr > * {
+  border-top: 1px solid #455372;
+}
+.records thead th {
+  font-weight: 650;
+  color: #a1ecd9;
+  border-bottom: 1px solid #7583a6;
+}
+.records th[scope="row"] {
+  padding: 3px 6px;
+}
+.records:has(button) thead th:first-child {
+  width: 58px;
+}
+.records button {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  min-height: 40px;
+  color: #f6f8ff;
+  background: #29385c;
+  border: 1px solid #93a5cd;
+  border-radius: 10px;
+  font: inherit;
+  font-weight: 680;
+}
+.records button:enabled:hover {
+  background: #505689;
+}
+.records button[aria-pressed="true"] {
+  color: #172344;
+  background: var(--light);
+  border: 2px solid white;
+}
+.records tr[data-print="true"] {
+  background: #373e68;
+  color: #fff;
+}
+.records tr[data-print="true"] > :first-child {
+  box-shadow: inset 3px 0 var(--light);
+}
+.records .null-cell {
+  font-style: italic;
+  color: #f6d389;
+}
+@media (max-width: 540px) {
+  .records {
+    font-size: 0.78rem;
+  }
+  .records td,
+  .records th {
+    padding: 7px 5px;
+  }
+  .records:has(button) thead th:first-child {
+    width: 50px;
+  }
+  .records th[scope="row"] {
+    padding: 2px 4px;
+  }
+}
+.ledger-readout {
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+.ledger-readout .lab-screen {
+  margin-bottom: 8px;
+}

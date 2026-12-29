@@ -1,0 +1,96 @@
+.bucket-table {
+  display: grid;
+  gap: 9px;
+}
+.bucket-row {
+  display: grid;
+  grid-template-columns: 48px 1fr;
+  align-items: stretch;
+  background: #21223d;
+  border: 1px solid #b99ac0;
+  border-radius: 11px;
+  color: #fef9ff;
+  min-height: 50px;
+  padding: 0;
+  overflow: hidden;
+  opacity: 1;
+  font: 580 1rem var(--mono);
+}
+.bucket-row b {
+  display: grid;
+  place-items: center;
+  background: #d9d6fd;
+  color: #282344;
+}
+.bucket-row span {
+  align-self: center;
+  text-align: left;
+  padding: 5px 13px;
+  line-height: 1.5;
+}
+.bucket-row[data-active="true"] {
+  border-color: var(--light);
+  color: var(--light);
+}
+.bucket-row[data-active="true"] b {
+  background: var(--light);
+}
+.bucket-row:enabled:hover {
+  background: #3f3658;
+}
+.bucket-rule {
+  font: 620 0.99rem var(--mono);
+  color: var(--light);
+}
+.bucket-state {
+  font-size: 0.94rem;
+  font-weight: 560;
+}
+@media (max-width: 800px) {
+  .bucket-row {
+    grid-template-columns: 42px 1fr;
+    font-size: 0.9rem;
+    min-height: 44px;
+  }
+  .bucket-rule {
+    font-size: 0.86rem;
+  }
+  .bucket-row span {
+    padding: 6px 10px;
+  }
+}
+.bucket-resize {
+  display: grid;
+  gap: 11px;
+  font-size: 0.94rem;
+}
+.bucket-resize fieldset {
+  min-width: 0;
+  border: 0;
+  margin: 0;
+  padding: 0;
+}
+.bucket-resize legend {
+  font-weight: 650;
+  margin-bottom: 6px;
+}
+.bucket-resize fieldset > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+.bucket-resize button {
+  min-height: 44px;
+  flex: 1 0 65px;
+  border-radius: 9px;
+  border: 1px solid #beaed7;
+  background: #252343;
+  padding: 7px;
+  line-height: 1.3;
+  font-weight: 620;
+}
+.bucket-resize [aria-pressed="true"] {
+  background: #f2ebff;
+  color: #282344;
+  outline: 1px solid white;
+}

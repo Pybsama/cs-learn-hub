@@ -1,0 +1,28 @@
+.icon-p-variables,
+.icon-p-tests,
+.icon-p-files,
+.icon-p-groups,
+.icon-p-project {
+  background: #dcf7f4;
+}
+
+.icon-p-functions,
+.icon-p-logic,
+.icon-p-modules,
+.icon-p-csv,
+.icon-p-generators {
+  background: #fff1da;
+}
+
+.icon-p-loops,
+.icon-p-assertions,
+.icon-p-regex,
+.icon-p-properties {
+  background: #ffece6;
+}
+
+.icon-p-conditions,
+.icon-p-retry,
+.icon-p-objects {
+  background: #dcfaed;
+}
