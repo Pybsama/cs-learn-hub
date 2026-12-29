@@ -1,6 +1,8 @@
 # Contribute to CS Learn Hub
 
-Pick a lesson you can try in a browser. A useful first contribution is a clearer hint, a smaller example that exposes a misconception, or a keyboard fix. For a new course, start with the [course guide](docs/COURSES.md).
+Pick an [open starter task](https://github.com/lyshuen/cs-learn-hub/contribute) or try a [practice question](https://cslearnhub.vercel.app/practice/) in your browser. A useful first contribution is a clearer hint, a smaller example that exposes a misconception, or a keyboard fix. For a new course, start with the [course guide](docs/COURSES.md).
+
+Read the issue discussion before starting so you can see if someone is already working on it. If you want feedback on a teaching idea, share the question, the tempting wrong answer and what a learner could try next. A short comment on the issue is enough to start.
 
 1. Fork the repository, create a branch and follow the [local setup](README.md#start-locally). No account or service key is needed to run the app.
 2. Describe what a learner should be able to do. Reproduce the problem or add a failing test before changing the behaviour. Keep existing lesson IDs stable so learners can resume saved work.
